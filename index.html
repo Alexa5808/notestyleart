@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreta Nova | Tienda de libretas</title>
+    <meta name="description" content="Tienda online de libretas premium. Elige entre 3 opciones y solicita tu compra por email.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+    <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Cargando">
+        <svg xmlns="http://www.w3.org/2000/svg" height="200" width="200" viewBox="0 0 200 200" class="pencil" aria-hidden="true">
+            <defs>
+                <clipPath id="pencil-eraser-main">
+                    <rect height="30" width="30" ry="5" rx="5"></rect>
+                </clipPath>
+            </defs>
+            <circle transform="rotate(-113,100,100)" stroke-linecap="round" stroke-dashoffset="439.82" stroke-dasharray="439.82 439.82" stroke-width="2" stroke="currentColor" fill="none" r="70" class="pencil__stroke"></circle>
+            <g transform="translate(100,100)" class="pencil__rotate">
+                <g fill="none">
+                    <circle transform="rotate(-90)" stroke-dashoffset="402" stroke-dasharray="402.12 402.12" stroke-width="30" stroke="hsl(145,45%,52%)" r="64" class="pencil__body1"></circle>
+                    <circle transform="rotate(-90)" stroke-dashoffset="465" stroke-dasharray="464.96 464.96" stroke-width="10" stroke="hsl(145,42%,62%)" r="74" class="pencil__body2"></circle>
+                    <circle transform="rotate(-90)" stroke-dashoffset="339" stroke-dasharray="339.29 339.29" stroke-width="10" stroke="hsl(145,40%,42%)" r="54" class="pencil__body3"></circle>
+                </g>
+                <g transform="rotate(-90) translate(49,0)" class="pencil__eraser">
+                    <g class="pencil__eraser-skew">
+                        <rect height="30" width="30" ry="5" rx="5" fill="hsl(145,40%,72%)"></rect>
+                        <rect clip-path="url(#pencil-eraser-main)" height="30" width="5" fill="hsl(145,38%,62%)"></rect>
+                        <rect height="20" width="30" fill="hsl(145,10%,90%)"></rect>
+                        <rect height="20" width="15" fill="hsl(145,10%,70%)"></rect>
+                        <rect height="20" width="5" fill="hsl(145,10%,80%)"></rect>
+                        <rect height="2" width="30" y="6" fill="hsla(145,10%,10%,0.2)"></rect>
+                        <rect height="2" width="30" y="13" fill="hsla(145,10%,10%,0.2)"></rect>
+                    </g>
+                </g>
+                <g transform="rotate(-90) translate(49,-30)" class="pencil__point">
+                    <polygon points="15 0,30 30,0 30" fill="hsl(110,35%,72%)"></polygon>
+                    <polygon points="15 0,6 30,0 30" fill="hsl(110,32%,56%)"></polygon>
+                    <polygon points="15 0,20 10,10 10" fill="hsl(145,10%,10%)"></polygon>
+                </g>
+            </g>
+        </svg>
+        <p id="loaderMessage" class="loader-message">Cargando tienda...</p>
+    </div>
+
+    <header class="container reveal">
+        <div class="topbar">
+            <p class="brand">NOTE STYLE ARTESANAL</p>
+            <div class="topbar-actions">
+                <span class="tag">Envio nacional</span>
+                <button id="openShopBtn" class="btn btn-secondary drawer-toggle" type="button">
+                    Tienda
+                    <span id="cartCountBadge" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+    <aside id="shopDrawer" class="shop-drawer" aria-hidden="true">
+        <div class="drawer-head">
+            <h2>Carrito</h2>
+            <button id="closeShopBtn" class="drawer-close" type="button" aria-label="Cerrar tienda">X</button>
+        </div>
+
+        <div class="drawer-body">
+            <section>
+                <h3 class="section-title">Productos agregados</h3>
+                <div class="cart-box">
+                    <p id="cartStatus" class="cart-status">Aun no agregas productos.</p>
+                    <ul id="cartItems" class="cart-items" aria-live="polite"></ul>
+                    <p class="cart-total">Total: <strong id="cartTotal">$0.00</strong></p>
+                    <button id="drawerCheckoutBtn" class="button cart-checkout-btn" type="button" aria-label="Comprar ahora">
+                        <svg viewBox="0 0 16 16" class="bi bi-cart-check" height="24" width="24" xmlns="http://www.w3.org/2000/svg" fill="#fff" aria-hidden="true" focusable="false">
+                            <path d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0l3-3z"></path>
+                            <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1H.5zm3.915 10L3.102 4h10.796l-1.313 7h-8.17zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+                        </svg>
+                        <span class="text">Comprar ahora</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </aside>
+
+    <main class="container">
+        <section class="hero">
+            <div class="reveal delay-1">
+                <h1>Kits de agendas personalizadas</h1>
+                <p>
+                    Explora nuestra gran variedad de kits de agendas personalizadas para todos los estilos de vida. Cada una diseñada para inspirar tu creatividad y organización.
+                </p>
+                <div class="hero-actions">
+                    <button id="openShopFromHero" class="button" type="button" aria-label="Comprar ahora">
+                        <svg viewBox="0 0 16 16" class="bi bi-cart-check" height="24" width="24" xmlns="http://www.w3.org/2000/svg" fill="#fff" aria-hidden="true" focusable="false">
+                            <path d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0l3-3z"></path>
+                            <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1H.5zm3.915 10L3.102 4h10.796l-1.313 7h-8.17zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+                        </svg>
+                        <span class="text">Comprar ahora</span>
+                    </button>
+                </div>
+            </div>
+
+            <aside class="hero-card reveal delay-2">
+                <h2>Compra en 3 pasos</h2>
+                <ul>
+                    <li>1. Elige una de nuestras 3 opciones.</li>
+                    <li>2. Completa tus datos de contacto.</li>
+                    <li>3. Presiona "Enviar solicitud" y se abrira tu correo.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="catalog" id="catalogo">
+            <h2 class="section-title reveal">Personaliza tu kit</h2>
+            <div class="cards">
+                <article class="product reveal delay-1" data-product="Libreta Aurora A5" data-price="$9.99">
+                    <figure>Aurora A5</figure>
+                    <h3>Libreta Aurora A5</h3>
+                    <p>80 hojas punteadas, portada suave y papel de 100 gsm.</p>
+                    <p class="price">$9.99</p>
+                    <button class="btn btn-primary add-cart-btn" type="button">Agregar al carrito</button>
+                </article>
+
+                <article class="product reveal delay-2" data-product="Libreta Terra B5" data-price="$12.50">
+                    <figure>Terra B5</figure>
+                    <h3>Libreta Terra B5</h3>
+                    <p>120 hojas rayadas y cubierta rigida para uso intensivo.</p>
+                    <p class="price">$12.50</p>
+                    <button class="btn btn-primary add-cart-btn" type="button">Agregar al carrito</button>
+                </article>
+
+                <article class="product reveal delay-3" data-product="Libreta Flux Planner" data-price="$15.00">
+                    <span class="badge">Mas vendida</span>
+                    <figure>Flux Planner</figure>
+                    <h3>Libreta Flux Planner</h3>
+                    <p>Planificador semanal con secciones de metas, habitos y notas.</p>
+                    <p class="price">$15.00</p>
+                    <button class="btn btn-primary add-cart-btn" type="button">Agregar al carrito</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="bestseller reveal delay-2">
+            <div>
+                <h2>La mas vendida: Flux Planner</h2>
+                <p>
+                    Elegida por estudiantes y emprendedores por su formato practico y su
+                    estructura para organizar metas semanales.
+                </p>
+            </div>
+            <p class="rank">#1</p>
+        </section>
+
+        <section class="order reveal delay-3" id="pedido">
+            <h2>Pagar por email</h2>
+            <p>Abre la tienda lateral para agregar productos al carrito. Luego completa tus datos para enviar el pedido.</p>
+
+            <form id="orderForm" class="form-grid">
+                <div>
+                    <label for="name">Nombre</label>
+                    <input id="name" name="name" type="text" placeholder="Tu nombre" required>
+                </div>
+
+                <div>
+                    <label for="email">Correo de contacto</label>
+                    <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="full">
+                    <label for="message">Notas adicionales</label>
+                    <textarea id="message" name="message" placeholder="Color de portada, metodo de entrega, etc."></textarea>
+                </div>
+
+                <div class="full">
+                    <button id="mainCheckoutBtn" class="btn btn-primary" type="submit">Pagar por email</button>
+                </div>
+            </form>
+
+            <p class="notice">Email de destino: <strong id="storeEmail">notestyleartesanal@gmail.com</strong></p>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>&copy; <span id="year"></span> NOTE STYLE ARTESANAL. Tienda de kits de agendas personalizadas por email.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
